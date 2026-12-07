@@ -6,8 +6,13 @@ on:
   schedule:
     - cron: "17 3 * * 1"   # weekly: catch breakage from new numpy/safetensors releases
   workflow_dispatch:
+env:
+  # Large wheels (torch + CUDA libraries) can stall on shared runners: wait longer, retry more.
+  UV_HTTP_TIMEOUT: "300"
+  UV_HTTP_RETRIES: "5"
 jobs:
   test:
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -23,7 +28,11 @@ jobs:
   peft:
     # Optional: real PEFT merge check (downloads torch, takes a few minutes)
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
+      # The locked torch wheel pulls ~40 CUDA packages (several GB): free runner disk first.
+      - name: Free disk space
+        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v10.3.3
       - run: uv python install
