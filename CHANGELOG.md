@@ -3,7 +3,10 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.1.6] - 2026-12-08
+
+### Changed
+- CI: set uv HTTP timeout and retries, job timeouts, and free disk space before the peft job (workflow only, no package change).
 
 ## [0.1.5] - 2026-12-07
 
