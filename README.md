@@ -221,7 +221,7 @@ flowchart LR
 uv run pytest -q
 ```
 ```text
-72 passed, 2 skipped in 1.70s
+80 passed, 2 skipped in 1.70s
 ```
 건너뛴 2개는 선택 테스트(실제 PEFT 통합, 맥 전용 mlx 통합)입니다. PEFT 통합은 `uv run --extra peft pytest -q -m peft tests/test_peft_integration.py` 로 돌립니다(torch 설치 때문에 첫 실행은 1분 넘게 걸림. 개발 환경에서 `1 passed`).
 

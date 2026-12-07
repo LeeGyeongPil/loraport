@@ -219,7 +219,7 @@ Format notes and sources: [docs/format-notes.md](docs/format-notes.md).
 uv run pytest -q
 ```
 ```text
-72 passed, 2 skipped in 1.70s
+80 passed, 2 skipped in 1.70s
 ```
 The two skipped tests are optional (real PEFT integration, Mac-only mlx integration). Run the PEFT one with `uv run --extra peft pytest -q -m peft tests/test_peft_integration.py` (the first run takes over a minute because of torch; `1 passed` in the development environment).
 
