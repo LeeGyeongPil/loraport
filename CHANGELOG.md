@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.1.5] - 2026-12-07
+
 ### Security
 - Bumped the locked transitive dependency `filelock` from 4.2.10 to 4.3.3 in `uv.lock` (no package code change).
 
