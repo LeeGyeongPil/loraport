@@ -26,7 +26,7 @@ dependencies = [
 peft = [
     "peft==0.21.2",
     "torch==2.15.0",
-    "transformers==5.22.2",
+    "transformers==5.25.0",
 ]
 
 [project.urls]
